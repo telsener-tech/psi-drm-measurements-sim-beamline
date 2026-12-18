@@ -1,19 +1,20 @@
-# DRM Measurements on SIM Beamline at PSI using Soft X-Rays
+# DRM Measurements on SIM Beamline at PSI using XPEEM
 
 ## Introduction
 
-As a semester project in 5th Bachelor semester in Materials Science at ETH Zurich, Moritz Montenbruck, Samuel Sottrovisch and Tim Elsener visited Dr. Armin Kleibert's SIM beamline at PSI in Villigen, Switzerland between September and December 2026. Joanna Olszówka and Federico Loi (J. Heyrovský Institute of Physical Chemistry, Prague) prepared the samples and performed the measurements.
+As a capstone project in the fifth semester of their Bachelor's degree in Materials Science at ETH Zurich, Moritz Montenbruck, Samuel Sottrovisch and Tim Elsener visited Dr. Armin Kleibert's SIM beamline at PSI in Villigen, Switzerland in September 2026. Joanna Olszówka and Federico Loi (J. Heyrovský Institute of Physical Chemistry, Prague) prepared the samples and performed the measurements.
 
-Nanocatalysts were studied using soft X-ray photo electron emission microscopy, by which the total electron yield from the incident monochromatic soft X-ray beam was measured. This resulted in datacubes (x, y, energy axis) which were further analysed by the three authors. The nanocatalysts consisted of an alumina substrate with nickel particles on top. Half of the sample was covered with small ruthenium clusters.
+Nanocatalysts were studied using soft X-ray photo electron emission microscopy (XPEEM), by which the total electron yield from the incident monochromatic soft X-ray beam was measured. This resulted in datacubes (x, y, energy axis) which were further analysed by the three authors. Ni nanoparticles out of suspension were deposited on a silica and silicon substrate coated with a 1 nm thick alumina layer. Half of the sample was covered with small ruthenium clusters.
 
 ## Preprocessing
 
-Datacubes recorded at the beamline were sample drift-corrected using Fiji's built-in SIFT drift using default parameters, followed by intensity normalization along the energy axis using the beam Keithley current. Since spectra background was in many cases nonlinear, a fifth degree polynomial was fitted through each spectrum of the datacube, excluding the energy ranges of L2/L3 (Ni) and M2/M3 (Ru) peaks to prevent overfitting. This fit was considered as background and subtracted from experimental data; non-physical negative values in non-peak regions were intentionally preserved since they do not affect least squares error minima assuming background-corrected reference spectra in LCF and integrate to zero in the WLR analysis. Systematic global energy shift caused by the beamline itself were corrected. Sub-eV shift gradients across the image (due to dispersive gratings used in the monochromator) known to be linear in position were accounted for: A two-dimensional linear function was fitted through L3 / M3 peak energies in high-SNR regions, then the energy axis was shifted per pixel based on the difference to a centered particle (Ni) / spot (Ru). Since these sub-eV shifts are significantly lower than the energy difference between L2 and L3 peaks (M2 and M3 respectively) and negative values were preserved, this only affects the LCF analysis.
+Datacubes recorded at the beamline were sample drift-corrected using Fiji's built-in SIFT drift using default parameters, followed by intensity normalization along the energy axis using the beam Keithley current. Since spectra background was in many cases non-linear, a fifth degree polynomial was fitted through each spectrum of the datacube, excluding the energy ranges of $L_{23}$ (Ni) and $M_{23}$ (Ru) peaks to prevent overfitting. This fit was considered as background and subtracted from experimental data; non-physical negative values in non-peak regions were intentionally preserved since they do not affect least squares error minima assuming background-corrected reference spectra in LCF and integrate to zero in the WLR analysis. Systematic global energy shift caused by the beamline itself were corrected. Sub-eV shift gradients across the image (due to dispersive gratings used in the monochromator) known to be linear in position were accounted for: A two-dimensional linear function was fitted through L3 and M3 peak energies in high-SNR regions, then the energy axis was shifted per pixel based on the difference to a centred particle (Ni) / spot (Ru). Since these sub-eV shifts are significantly lower than the energy difference between L2 and L3 peaks (M2 and M3 respectively) and negative values were preserved, this only affects the LCF analysis.
 
 This github repository contains the following files, which were all developed to perform preprocessing and LCF &  WLR analysis:
 - `WLR-pixel-new-moritz.py` computes the WLR maps
+- single pixel LCF used for showing how the LCF algorithm works
 - `pixelLCF_litSpectra.py` uses the literature spectra in the `activeRefs (joanna)` folder to compute the LCF maps
-
+- videos of maps over reaction conditions
 (list not exhaustive)
 
 ## Reference Spectra
